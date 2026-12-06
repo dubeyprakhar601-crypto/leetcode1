@@ -12,36 +12,36 @@
 class Solution {
 public:
     vector<vector<int>> verticalTraversal(TreeNode* root) {
-        map<int,map<int,multiset<int>>>mp;
-        queue<pair<TreeNode*,pair<int,int>>>q;
-        q.push({root,{0,0}});
-        while(!q.empty()){
-            auto p=q.front();
-            q.pop();
-            TreeNode* node=p.first;
-            int x=p.second.first;
-            int y=p.second.second;
-            mp[x][y].insert(node->val);
-            if(node->left){
-                q.push({node->left,{x-1,y+1}});
+        map<int,map<int,multiset<int>>>ds;
+        queue<pair<TreeNode*,pair<int,int>>>Q;
+        Q.push({root,{0,0}});
+        while(!Q.empty()){
+            auto x=Q.front();
+            Q.pop();
+            TreeNode* Node=x.first;
+            int verticle=x.second.first;
+            int level=x.second.second;
+            ds[verticle][level].insert(Node->val);
+            if(Node->left){
+                Q.push({Node->left,{verticle-1,level+1}});
             }
-            if(node->right){
-                q.push({node->right,{x+1,y+1}});
-
+            if(Node->right){
+                Q.push({Node->right,{verticle+1,level+1}});
             }
-
         }
         vector<vector<int>>ans;
-        for(auto p:mp){
-            vector<int>cols;
-            for(auto q:p.second){
-                cols.insert(cols.end(),q.second.begin(),q.second.end());
+        for(auto d:ds){
+            vector<int>col;
+            for(auto v:d.second){
+                col.insert(col.end(),v.second.begin(),v.second.end());
 
             }
-            ans.push_back(cols);
+            ans.push_back(col);
+
 
         }
         return ans;
+
         
     }
 };
